@@ -18,6 +18,7 @@ TERMINATION_RATE = 0.12
 DEPARTMENTS = ['IT', 'Finance', 'Research', 'Physical Security', 'Testing']
 NUM_ASSETS = 300
 ASSIGNED_RATE = 0.85
+CURRENT_AGENT_VERSION = "7.14.2"
 
 def generate_hr_roster():
     employees = []
@@ -76,6 +77,20 @@ def generate_assets(roster):
         })
     return pd.DataFrame(assets)
 
+def generate_edr(assets):
+    assigned = assets[assets["status"] == "assigned"]
+    assigned_list = assigned.to_dict("records")
+    edr = []
+    for asset in assigned_list:
+        edr.append({
+            "hostname": asset["hostname"],
+            "last_seen": asset["last_checkin"],
+            "agent_version": CURRENT_AGENT_VERSION,
+            "sensor_status": "healthy"
+
+        })
+    return pd.DataFrame(edr)
+
 if __name__ == "__main__":
     roster = generate_hr_roster()
     roster.to_csv("data/hr_roster.csv", index=False)
@@ -83,5 +98,8 @@ if __name__ == "__main__":
     assets = generate_assets(roster)
     assets.to_csv("data/assets.csv", index=False)
     print(f"Saved {len(assets)} assets")
+    edr = generate_edr(assets)
+    edr.to_csv("data/edr_devices.csv", index=False)
+    print(f"Saved {len(edr)} EDR devices")
 
 
