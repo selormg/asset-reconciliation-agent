@@ -19,6 +19,8 @@ DEPARTMENTS = ['IT', 'Finance', 'Research', 'Physical Security', 'Testing']
 NUM_ASSETS = 300
 ASSIGNED_RATE = 0.85
 CURRENT_AGENT_VERSION = "7.14.2"
+NUM_ORPHANED = 4
+NUM_UNPROTECTED = 4
 
 def generate_hr_roster():
     employees = []
@@ -91,6 +93,44 @@ def generate_edr(assets):
         })
     return pd.DataFrame(edr)
 
+def plant_issues(roster, assets, edr):
+    answer_key = []
+
+    #----Orphaned_assets----
+    terminated = roster[roster["status"] == "terminated"]
+    terminated_list = terminated.to_dict("records")
+    assigned_rows = assets[assets["status"] == "assigned"].index.tolist()
+    orphan_rows = random.sample(assigned_rows, NUM_ORPHANED)
+    for row in orphan_rows:
+        assigned_rows.remove(row)
+        employee = random.choice(terminated_list)
+        assets.loc[row, "assigned_to"] = employee["employee_id"]
+        assets.loc[row, "department"] = employee["department"]
+
+        answer_key.append({
+            "asset_tag": assets.loc[row, "asset_tag"],
+            "hostname": assets.loc[row, "hostname"],
+            "issue_type": "orphaned",
+            
+        })
+    print(assets.loc[orphan_rows, ["asset_tag", "assigned_to", "department"]])
+    print(answer_key)
+    #---Unprotected devices---
+    unprotected_rows = random.sample(assigned_rows, NUM_UNPROTECTED)
+    for row in unprotected_rows:
+        assigned_rows.remove(row)
+        hostname = assets.loc[row, "hostname"]
+        edr = edr[edr["hostname"] != hostname]
+
+        answer_key.append({
+            "asset_tag": assets.loc[row, "asset_tag"],
+            "hostname": hostname,
+            "issue_type": "unprotected",
+
+        })
+    print(len(edr))
+
+
 if __name__ == "__main__":
     roster = generate_hr_roster()
     roster.to_csv("data/hr_roster.csv", index=False)
@@ -101,5 +141,6 @@ if __name__ == "__main__":
     edr = generate_edr(assets)
     edr.to_csv("data/edr_devices.csv", index=False)
     print(f"Saved {len(edr)} EDR devices")
+    plant_issues(roster, assets, edr)
 
 
