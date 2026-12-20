@@ -21,6 +21,10 @@ ASSIGNED_RATE = 0.85
 CURRENT_AGENT_VERSION = "7.14.2"
 NUM_ORPHANED = 4
 NUM_UNPROTECTED = 4
+NUM_SHADOW = 3
+NUM_STALE = 4
+NUM_UNHEALTHY = 4
+OUTDATED_AGENT_VERSION = "6.9.0"
 
 def generate_hr_roster():
     employees = []
@@ -113,8 +117,8 @@ def plant_issues(roster, assets, edr):
             "issue_type": "orphaned",
             
         })
-    print(assets.loc[orphan_rows, ["asset_tag", "assigned_to", "department"]])
-    print(answer_key)
+    
+    
     #---Unprotected devices---
     unprotected_rows = random.sample(assigned_rows, NUM_UNPROTECTED)
     for row in unprotected_rows:
@@ -128,7 +132,61 @@ def plant_issues(roster, assets, edr):
             "issue_type": "unprotected",
 
         })
-    print(len(edr))
+    
+
+    #---Shadow devices----
+    shadow_devices = []
+    for i in range(NUM_SHADOW):
+        hostname = fake.bothify("DESKTOP-###????").upper()
+        shadow_devices.append({
+            "hostname": hostname,
+            "last_seen": fake.date_between(start_date= TODAY - timedelta(days=14), end_date=TODAY ),
+            "agent_version": CURRENT_AGENT_VERSION,
+            "sensor_status": "healthy"
+        })
+        answer_key.append({
+            "asset_tag": None,
+            "hostname": hostname,
+            "issue_type": "shadow"
+        })
+    edr = pd.concat([edr, pd.DataFrame(shadow_devices)], ignore_index=True)
+    
+    #----Stale devices---
+    stale_rows = random.sample(assigned_rows, NUM_STALE)
+    for row in stale_rows:
+        assigned_rows.remove(row)
+        hostname = assets.loc[row, "hostname"]
+        old_date = fake.date_between(start_date = TODAY - timedelta(days=120), end_date=TODAY - timedelta(days=45))
+
+        assets.loc[row, "last_checkin"] = old_date
+        edr.loc[edr["hostname"] == hostname, "last_seen"] = old_date
+
+        answer_key.append({
+            "asset_tag": assets.loc[row, "asset_tag"],
+            "hostname": hostname,
+            "issue_type": "stale"
+        })
+    #---- Unhealthy sensors ----
+    unhealthy_rows = random.sample(assigned_rows, NUM_UNHEALTHY)
+    for row in unhealthy_rows:
+        assigned_rows.remove(row)
+        hostname = assets.loc[row, "hostname"]
+
+        if random.random() < 0.5:
+            edr.loc[edr["hostname"] == hostname, "agent_version"] = OUTDATED_AGENT_VERSION
+        else:
+            edr.loc[edr["hostname"] == hostname, "sensor_status"] = "offline"
+
+        answer_key.append({
+            "asset_tag": assets.loc[row, "asset_tag"],
+            "hostname": hostname,
+            "issue_type": "unhealthy_sensor"
+        })
+    
+    
+
+
+
 
 
 if __name__ == "__main__":
