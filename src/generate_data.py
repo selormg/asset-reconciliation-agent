@@ -25,6 +25,7 @@ NUM_SHADOW = 3
 NUM_STALE = 4
 NUM_UNHEALTHY = 4
 OUTDATED_AGENT_VERSION = "6.9.0"
+NUM_DUPLICATE_PAIRS = 2
 
 def generate_hr_roster():
     employees = []
@@ -182,6 +183,23 @@ def plant_issues(roster, assets, edr):
             "hostname": hostname,
             "issue_type": "unhealthy_sensor"
         })
+    #----Duplicate serials-----
+    for i in range(NUM_DUPLICATE_PAIRS):
+        source, target = random.sample(assigned_rows, 2)
+        assigned_rows.remove(source)
+        assigned_rows.remove(target)
+
+        assets.loc[target, "serial_number"] = assets.loc[source, "serial_number"]
+
+        for row in [source, target]:
+            answer_key.append({
+                "asset_tag": assets.loc[row, "asset_tag"],
+                "hostname": assets.loc[row, "hostname"],
+                "issue_type": "duplicate_serial"
+            })
+    print(assets[assets["serial_number"].duplicated(keep=False)])
+    return assets, edr, pd.DataFrame(answer_key)
+
     
     
 
@@ -190,15 +208,26 @@ def plant_issues(roster, assets, edr):
 
 
 if __name__ == "__main__":
+
     roster = generate_hr_roster()
-    roster.to_csv("data/hr_roster.csv", index=False)
-    print(f"Saved {len(roster)} employees")
     assets = generate_assets(roster)
-    assets.to_csv("data/assets.csv", index=False)
-    print(f"Saved {len(assets)} assets")
     edr = generate_edr(assets)
+
+    assets, edr, answer_key = plant_issues(roster, assets, edr)
+
+    roster.to_csv("data/hr_roster.csv", index=False)
+    assets.to_csv("data/assets.csv", index=False)
     edr.to_csv("data/edr_devices.csv", index=False)
+    answer_key.to_csv("data/answer_key.csv", index=False)
+
+    print(f"Saved {len(roster)} employees")
+    print(f"Saved {len(assets)} assets")
     print(f"Saved {len(edr)} EDR devices")
-    plant_issues(roster, assets, edr)
+    print(f"Saved {len(answer_key)} planted issues")
+
+
+
+
+
 
 
