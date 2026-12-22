@@ -37,6 +37,10 @@ def find_unhealthy(edr):
     unhealthy = edr[(edr["agent_version"]!= CURRENT_AGENT_VERSION) | (edr["sensor_status"] != "healthy")]
     return unhealthy
 
+def find_duplicate_serials(assets):
+    duplicates = assets[assets["serial_number"].duplicated(keep=False)]
+    return duplicates
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
@@ -45,3 +49,4 @@ if __name__ == "__main__":
     print(find_shadow(assets, edr))
     print(find_stale(assets))
     print(find_unhealthy(edr))
+    print(find_duplicate_serials(assets))
