@@ -197,7 +197,7 @@ def plant_issues(roster, assets, edr):
                 "hostname": assets.loc[row, "hostname"],
                 "issue_type": "duplicate_serial"
             })
-    print(assets[assets["serial_number"].duplicated(keep=False)])
+    
     return assets, edr, pd.DataFrame(answer_key)
 
     
