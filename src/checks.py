@@ -17,8 +17,14 @@ def find_unprotected(assets, edr):
     unprotected = assigned[~assigned["hostname"].isin(edr_hostnames)]
     return unprotected
 
+def find_shadow(assets, edr):
+    asset_hostname = assets["hostname"].tolist()
+    shadow = edr[~edr["hostname"].isin(asset_hostname)]
+    return shadow
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
     print(find_orphaned(roster, assets))
     print(find_unprotected(assets, edr))
+    print(find_shadow(assets, edr))
