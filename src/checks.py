@@ -1,5 +1,8 @@
 import pandas as pd
 
+TODAY = pd.Timestamp("2026-12-15")
+STALE_DAYS = 30
+
 def load_data():
     roster = pd.read_csv("data/hr_roster.csv")
     assets = pd.read_csv("data/assets.csv")
@@ -22,9 +25,17 @@ def find_shadow(assets, edr):
     shadow = edr[~edr["hostname"].isin(asset_hostname)]
     return shadow
 
+def find_stale(assets):
+    assigned = assets[assets["status"] == "assigned"]
+    checkin_dates = pd.to_datetime(assigned["last_checkin"])
+    cutoff = TODAY - pd.Timedelta(days=STALE_DAYS)
+    stale = assigned [checkin_dates < cutoff]
+    return stale
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
     print(find_orphaned(roster, assets))
     print(find_unprotected(assets, edr))
     print(find_shadow(assets, edr))
+    print(find_stale(assets))
