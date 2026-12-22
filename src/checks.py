@@ -11,6 +11,14 @@ def find_orphaned(roster, assets):
     orphaned = assets[assets["assigned_to"].isin(terminated_ids)]
     return orphaned
 
+def find_unprotected(assets, edr):
+    assigned = assets[assets["status"] == "assigned"]
+    edr_hostnames = edr["hostname"].tolist()
+    unprotected = assigned[~assigned["hostname"].isin(edr_hostnames)]
+    return unprotected
+
+
 if __name__ == "__main__":
     roster , assets, edr = load_data()
     print(find_orphaned(roster, assets))
+    print(find_unprotected(assets, edr))
