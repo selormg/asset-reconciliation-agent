@@ -2,6 +2,7 @@ import pandas as pd
 
 TODAY = pd.Timestamp("2026-12-15")
 STALE_DAYS = 30
+CURRENT_AGENT_VERSION = "7.14.2"
 
 def load_data():
     roster = pd.read_csv("data/hr_roster.csv")
@@ -32,6 +33,10 @@ def find_stale(assets):
     stale = assigned [checkin_dates < cutoff]
     return stale
 
+def find_unhealthy(edr):
+    unhealthy = edr[(edr["agent_version"]!= CURRENT_AGENT_VERSION) | (edr["sensor_status"] != "healthy")]
+    return unhealthy
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
@@ -39,3 +44,4 @@ if __name__ == "__main__":
     print(find_unprotected(assets, edr))
     print(find_shadow(assets, edr))
     print(find_stale(assets))
+    print(find_unhealthy(edr))
