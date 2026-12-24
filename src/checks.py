@@ -53,9 +53,32 @@ def run_all_checks(roster, assets, edr):
     findings = pd.concat(results, ignore_index=True)
     return findings[["hostname", "issue_type"]]
 
+def score(findings, answer_key):
+    total_expected = 0
+    total_found = 0
+    total_correct = 0
+
+    for issue in answer_key["issue_type"].unique():
+        expected= set(answer_key[answer_key["issue_type"] == issue] ["hostname"])
+        found = set(findings[findings["issue_type"] == issue]["hostname"])
+        correct = expected & found
+        false_positives = found - expected
+
+        print(f"{issue:<18} {len(correct)}/{len(expected)} found, {len(false_positives)} false positives")
+
+        total_expected += len(expected)
+        total_found += len(found)
+        total_correct += len(correct)
+
+    recall = total_correct / total_expected
+    precision = total_correct / total_found
+    print(f"TOTAL {total_correct}/{total_expected} recall {recall:.0%} precision {precision:.0%}")
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
     findings = run_all_checks(roster, assets, edr)
     print(findings)
     print(f"Total findings: {len(findings)}")
+    answer_key = pd.read_csv("data/answer_key.csv")
+    score(findings, answer_key)
