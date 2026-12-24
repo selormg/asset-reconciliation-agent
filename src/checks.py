@@ -41,12 +41,21 @@ def find_duplicate_serials(assets):
     duplicates = assets[assets["serial_number"].duplicated(keep=False)]
     return duplicates
 
+def run_all_checks(roster, assets, edr):
+    results = [
+        find_orphaned(roster, assets).assign(issue_type="orphaned"),
+        find_unprotected(assets, edr).assign(issue_type="unprotected"),
+        find_shadow(assets, edr).assign(issue_type="shadow"),
+        find_stale(assets).assign(issue_type="stale"),
+        find_unhealthy(edr).assign(issue_type="unhealthy_sensor"),
+        find_duplicate_serials(assets).assign(issue_type="duplicate_serial")
+    ]
+    findings = pd.concat(results, ignore_index=True)
+    return findings[["hostname", "issue_type"]]
+
 
 if __name__ == "__main__":
     roster , assets, edr = load_data()
-    print(find_orphaned(roster, assets))
-    print(find_unprotected(assets, edr))
-    print(find_shadow(assets, edr))
-    print(find_stale(assets))
-    print(find_unhealthy(edr))
-    print(find_duplicate_serials(assets))
+    findings = run_all_checks(roster, assets, edr)
+    print(findings)
+    print(f"Total findings: {len(findings)}")
