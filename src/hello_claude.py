@@ -9,7 +9,7 @@ message = client.messages.create(
     model="claude-sonnet-5-6",
     max_tokens=300,
     messages=[
-        {"role": "user", "content": "In one sentence, what is an orphaned IT asset"}
+        {"role": "user", "content": "In one sentence, what is a duplicate_serial IT asset"}
     ],
 )
 
