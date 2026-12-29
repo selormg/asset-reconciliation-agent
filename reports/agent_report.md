@@ -1,53 +1,57 @@
-# Device Risk Report
-**Report date:** 2026-12-15
+# Device Risk Report: 2026-12-15
 
 ## 1. Executive Summary
-Overall risk is **high**: 11 of 23 findings are Critical, involving laptops assigned to people who have left, laptops security cannot see, and devices missing from the inventory. The most urgent issue is three laptops that connected **after** their assigned employee was terminated, especially CDC-LT-00201 (129 days after) and CDC-LT-00246 (69 days after). The records do not show who was using them, so treat them as possibly in the wrong hands.
+
+Overall risk is **high**, with 11 of 23 findings rated Critical. The most urgent issue is three laptops assigned to former employees that were still active after those employees left, including **CDC-LT-00201**, active 129 days after Holly Wood's termination. Four assigned laptops are also missing from our security monitoring tool (EDR).
 
 ## 2. Summary Counts
 
-| Issue Type | What It Means | Findings | Priority |
+| Issue Type | Meaning | Priority | Count |
 |---|---|---|---|
-| Orphaned | Laptop still assigned to a terminated employee | 4 | Critical |
-| Unprotected | Assigned laptop missing from the security monitoring tool (EDR) | 4 | Critical |
-| Shadow | Device in EDR but not in the inventory | 3 | Critical |
-| Stale | No check-in for more than 30 days | 4 | High |
-| Unhealthy sensor | Security software is outdated or offline | 4 | High |
-| Duplicate serial | Two asset records share one serial number | 4 (2 pairs) | Medium |
-| **Total** | | **23** | 11 Critical, 8 High, 4 Medium |
+| Orphaned | Still assigned to a former employee | Critical | 4 |
+| Unprotected | Assigned but not in EDR | Critical | 4 |
+| Shadow | In EDR but not in inventory | Critical | 3 |
+| Stale | No check-in for more than 30 days | High | 4 |
+| Unhealthy sensor | Security software offline or outdated | High | 4 |
+| Duplicate serial | Two records share a serial number | Medium | 4 |
+| **Total** | | | **23** |
 
 ## 3. Prioritized Findings
-Highest risk is listed first.
 
 | Priority | Hostname | Issue Type | Why It Matters | Recommended Action |
 |---|---|---|---|---|
-| Critical | CDC-LT-00201 | Orphaned | Holly Wood (Physical Security) was terminated 2026-07-28. Laptop checked in 2026-12-04, **129 days later**. | Lock or isolate now, confirm who has it, recover it, and review account activity. |
-| Critical | CDC-LT-00246 | Orphaned | David Guzman (Testing) was terminated 2026-10-04. Checked in 2026-12-12, **69 days later** and 3 days ago. | Same as above. |
-| Critical | CDC-LT-00236 | Orphaned | Keith Sullivan (Research) was terminated 2026-11-26. Checked in 2026-12-12, **16 days later** and 3 days ago. | Same as above. |
-| Critical | CDC-LT-00040 | Unprotected | Assigned to James Brown (IT, active). Checked in yesterday (2026-12-14) but has no EDR record, so it is in use without security visibility. | Install EDR today and scan. |
-| Critical | CDC-LT-00183 | Unprotected | Assigned to Whitney Peters (Finance, active). No EDR record; last check-in 2026-12-02 (13 days ago). | Contact user, install EDR, and scan. |
-| Critical | CDC-LT-00159 | Unprotected | Assigned to Matthew Mejia (Finance, active). No EDR record; last check-in 2026-12-01 (14 days ago). | Contact user, install EDR, and scan. |
-| Critical | CDC-LT-00299 | Unprotected | Assigned to Justin Lowery (Physical Security, active). No EDR record; last check-in 2026-12-04 (11 days ago). | Contact user, install EDR, and scan. |
-| Critical | CDC-LT-00122 | Orphaned | Sandra Kelley (IT) was terminated 2026-12-09, the same day as the last check-in. No later activity is recorded. | Confirm it was returned. If not, lock and recover it. |
-| Critical | DESKTOP-404OISK | Shadow | Not in inventory, so no recorded owner. Seen 2026-12-12 (3 days ago); sensor healthy, version 7.14.2. | Identify owner. Add to inventory, or isolate if unauthorized. |
-| Critical | DESKTOP-978GHKH | Shadow | Not in inventory. Seen 2026-12-07 (8 days ago); sensor healthy, 7.14.2. | Same as above. |
-| Critical | DESKTOP-772FKBY | Shadow | Not in inventory. Seen 2026-12-06 (9 days ago); sensor healthy, 7.14.2. | Same as above. |
-| High | CDC-LT-00271 | Stale | Brian Cox DVM (Finance, active). No check-in since 2026-09-21 (**85 days**). May be lost. | Confirm with user that they have it; lock if not found. |
-| High | CDC-LT-00032 | Stale | Kimberly Ball (Physical Security, active). No check-in since 2026-10-08 (68 days). | Same as above. |
-| High | CDC-LT-00106 | Stale | Brenda Snyder PhD (Physical Security, active). No check-in since 2026-10-08 (68 days). | Same as above. |
-| High | CDC-LT-00267 | Unhealthy sensor | Michael Stafford (Research, active). Sensor **offline**, although the laptop checked in 2026-12-14. | Restart or reinstall the sensor and scan. |
-| High | CDC-LT-00169 | Unhealthy sensor | Lisa Ball (Testing, active). Sensor **offline**; last seen 2026-12-11. | Same as above. |
-| High | CDC-LT-00273 | Stale | Scott Cole (Finance, active). No check-in since 2026-10-29 (47 days). | Confirm with user that they have it; lock if not found. |
-| High | CDC-LT-00033 | Unhealthy sensor | Jacob Tran (Finance, active). Old agent **6.9.0** (others checked show 7.14.2); last seen 2026-12-03. Status reads "healthy". | Update the agent. |
-| High | CDC-LT-00143 | Unhealthy sensor | Whitney Peters (Finance, active). Old agent **6.9.0**; last seen 2026-12-14. Same user as unprotected CDC-LT-00183. | Update the agent while fixing CDC-LT-00183. |
-| Medium | CDC-LT-00022 | Duplicate serial | Shares serial 6XC99727IEW with CDC-LT-00053. Assigned to Matthew Mejia (Finance). | Check the physical serial and correct the wrong record. |
-| Medium | CDC-LT-00053 | Duplicate serial | Shares serial 6XC99727IEW with CDC-LT-00022. Assigned to Dana Kennedy (Physical Security). | Same as above. |
-| Medium | CDC-LT-00158 | Duplicate serial | Shares serial 6XC58202MRY with CDC-LT-00252. Assigned to Katie Gonzalez (IT). | Check the physical serial and correct the wrong record. |
-| Medium | CDC-LT-00252 | Duplicate serial | Shares serial 6XC58202MRY with CDC-LT-00158. Assigned to Mackenzie Rogers (IT). | Same as above. |
+| Critical | CDC-LT-00201 | Orphaned | Holly Wood left 07-28. Active 12-04, **129 days later**. | Consider remote lock; recover |
+| Critical | CDC-LT-00246 | Orphaned | David Guzman left 10-04. Active 12-12, **69 days later**. | Consider remote lock; recover |
+| Critical | CDC-LT-00236 | Orphaned | Keith Sullivan left 11-26. Active 12-12, **16 days later**. | Consider remote lock; recover |
+| Critical | CDC-LT-00040 | Unprotected | James Brown's laptop checked in 12-14 but has no EDR record. | Install EDR and scan |
+| Critical | CDC-LT-00299 | Unprotected | Justin Lowery's laptop checked in 12-04; no EDR record. | Install EDR and scan |
+| Critical | CDC-LT-00183 | Unprotected | Whitney Peters's laptop checked in 12-02; no EDR record. | Install EDR and scan |
+| Critical | CDC-LT-00159 | Unprotected | Matthew Mejia's laptop checked in 12-01; no EDR record. | Install EDR and scan |
+| Critical | DESKTOP-404OISK | Shadow | Not in inventory, no known owner. Seen 12-12. | Identify; isolate if not approved |
+| Critical | DESKTOP-978GHKH | Shadow | Not in inventory, no known owner. Seen 12-07. | Identify; isolate if not approved |
+| Critical | DESKTOP-772FKBY | Shadow | Not in inventory, no known owner. Seen 12-06. | Identify; isolate if not approved |
+| Critical | CDC-LT-00122 | Orphaned | Sandra Kelley left 12-09. Last active that same day, with nothing later. | Confirm return or recover |
+| High | CDC-LT-00169 | Unhealthy sensor | Lisa Ball's sensor is **offline**. Last seen 12-11. | Repair sensor |
+| High | CDC-LT-00267 | Unhealthy sensor | Michael Stafford's sensor is **offline**. Last seen 12-14. | Repair sensor |
+| High | CDC-LT-00271 | Stale | Brian Cox's laptop unseen for **85 days** (since 09-21). | Confirm possession |
+| High | CDC-LT-00032 | Stale | Kimberly Ball's laptop unseen for 68 days (since 10-08). | Confirm possession |
+| High | CDC-LT-00106 | Stale | Brenda Snyder's laptop unseen for 68 days (since 10-08). | Confirm possession |
+| High | CDC-LT-00273 | Stale | Scott Cole's laptop unseen for 47 days (since 10-29). | Confirm possession |
+| High | CDC-LT-00143 | Unhealthy sensor | Whitney Peters's laptop runs older version 6.9.0 (others checked run 7.14.2). Seen 12-14. | Update software |
+| High | CDC-LT-00033 | Unhealthy sensor | Jacob Tran's laptop runs older version 6.9.0. Seen 12-03. | Update software |
+| Medium | CDC-LT-00022 | Duplicate serial | Matthew Mejia's record shares serial 6XC99727IEW with 00053. | Check physical serial |
+| Medium | CDC-LT-00053 | Duplicate serial | Dana Kennedy's record shares serial 6XC99727IEW with 00022. | Check physical serial |
+| Medium | CDC-LT-00158 | Duplicate serial | Katie Gonzalez's record shares serial 6XC58202MRY with 00252. | Check physical serial |
+| Medium | CDC-LT-00252 | Duplicate serial | Mackenzie Rogers's record shares serial 6XC58202MRY with 00158. | Check physical serial |
+
+*All dates are 2026. Activity after a termination shows the laptop was in use or powered on and connected, but not who had it.*
 
 ## 4. Recommended Next Steps
-1. **Today:** Lock or isolate CDC-LT-00201, 00246 and 00236. Check that the three former employees' accounts are disabled, and review sign-ins since their termination dates. Involve HR, and Legal if needed.
-2. **Today and tomorrow:** Install EDR on the four unprotected laptops, starting with CDC-LT-00040. Confirm the return of CDC-LT-00122.
-3. **This week:** Trace the owners of the three shadow devices and isolate any that cannot be explained.
-4. **This week:** Contact the users of the four stale laptops, repair the two offline sensors, and update the two old agents.
-5. **This week:** Fix the two duplicate serial numbers, and review why offboarding did not recover or reassign the orphaned laptops.
+
+1. **Today:** Investigate CDC-LT-00201, 00246 and 00236. Confirm the former employees' account access is disabled, and consider locking the laptops remotely. Recover 00122 if it has not been returned.
+2. **Next:** Install EDR on the four unprotected laptops and scan them.
+3. **Identify the three unknown desktops.** Add approved ones to inventory and isolate any that are not approved.
+4. **Restore monitoring** on the two offline sensors and update the two older versions. Follow up with the four stale-laptop owners, and treat any unconfirmed laptop as lost.
+5. **Fix the records** by checking the serial numbers on the four duplicate-serial laptops, and review why the termination process did not recover or reassign laptops.
+
+**Awaiting your approval:** 23 tickets (one per finding) and 12 emails are saved as drafts. None have been sent or added to the queue.

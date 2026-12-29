@@ -5,6 +5,7 @@ import anthropic
 
 from checks import load_data, run_all_checks
 from tools import lookup_employee, lookup_device
+from tools import lookup_employee, lookup_device, draft_email, create_ticket, PENDING_ACTIONS
 
 load_dotenv()
 client = anthropic.Anthropic()
@@ -48,11 +49,66 @@ TOOLS = [
                 
 
     },
+    {
+        "name": "draft_email",
+        "description": "Draft an email about a finding. The email is NOT sent; it is saved "
+                        "for a human to review and approve. Use this when a person needs to act,"
+                        "such as confirming they still have a laptop",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "to": {
+                    'type': "string",
+                    "description": "Recipient: an employee's full name, or 'IT Asset Team'",
+                },
+                "subject": {
+                    "type": "string",
+                    "description": "Short email subject line",
+                },
+                "body": {
+                    "type": "string",
+                    "description": "Plain, polite email body. Include the hostname and what the person needs to do",
+                },
+            },
+            "required": ["to", "subject", "body"],
+        },
+    },
+    {
+        "name": "create_ticket",
+        "description": "Draft a ticket about a finding. Do NOT send the ticket to the queue; save it "
+                        "for a human to review and approve.,"
+                        "Create one ticket per finding so the IT/security team can track the fix. ",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "hostname": {
+                    "type": "string",
+                    "description": "The hostname of the device this ticket is about, e.g. CDC-LT-00246 or DESKTOP-772FKBY",
+                },
+                "priority": {
+                    "type": "string",
+                    "enum": ["Critical", "High", "Medium", "Low",],
+                    "description": "Priority matching the report",
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Short one-line summary of the problem, e.g. 'Orphaned laptop still active after termination'",
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Details of the finding: the evidence found and the recommended action"
+                },
+            },
+            "required": ["hostname", "priority", "title", "description"]
+        },
+    },
 ]
 
 TOOL_FUNCTIONS = {
     "lookup_employee": lookup_employee,
-    "lookup_device": lookup_device
+    "lookup_device": lookup_device,
+    "draft_email": draft_email,
+    "create_ticket": create_ticket,
 }
 
 SYSTEM_PROMPT = """
@@ -80,6 +136,13 @@ Investigate before ranking.
 -Use evidence to rank each tier e.g. An orphaned laptop that checked in after an employee has been termination date is more urgent than one that hasn't
 - Show the evidence and cite actual facts found like dates, names and versions so the reader can understand why something ranks where it does
 
+Actiions
+-After investigating, create one ticket per finding with the same priority as in the report
+-Draft emails only when a person needs to act e.g. A stale laptop's owner should confirm they have it
+-Never say anything was sent or created. State that the tickets and emails are drafts awaitng approval
+- For orphaned and shadow devices, address emails to "IT Asset Team" instead of an employee
+
+
 Format the report in Markdown with these sections:
 1. Executive Summary: 2-3 sentences on overall risk and the most urgent issue
 2. Summary Counts: a table showing how many findings of each issue type
@@ -95,7 +158,7 @@ Rules:
 
 """
 
-MAX_TURNS = 30
+MAX_TURNS = 40
 
 
 def run_agent(findings):
@@ -104,7 +167,7 @@ def run_agent(findings):
     for turn in range(MAX_TURNS):
         response = client.messages.create(
             model=MODEL,
-            max_tokens=8000,
+            max_tokens= 16000,
             system=SYSTEM_PROMPT,
             tools=TOOLS,
             messages=messages,
@@ -140,3 +203,8 @@ if __name__ == "__main__":
         f.write(report)
 
     print("Report saved to reports/agent_report.md")
+
+    os.makedirs("outputs", exist_ok=True)
+    with open("outputs/pending_actions.json", "w", encoding="utf-8") as f:
+        json.dump(PENDING_ACTIONS, f, indent=2)
+    print(f"Saved {len(PENDING_ACTIONS)} pending actions to outputs/pending_actions.json")

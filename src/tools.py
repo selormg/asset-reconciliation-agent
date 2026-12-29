@@ -2,6 +2,27 @@ from checks import load_data
 
 roster, assets, edr = load_data()
 
+PENDING_ACTIONS = []
+
+def draft_email(to, subject, body):
+    PENDING_ACTIONS.append({
+        "type": "email",
+        "to": to,
+        "subject": subject,
+        "body": body,
+    })
+    return {"status": "Draft saved. It will NOT be sent until a human approves it"}
+
+def create_ticket(hostname, priority, title, description):
+    PENDING_ACTIONS.append({
+        "type": "ticket",
+        "hostname": hostname,
+        "priority": priority,
+        "title": title,
+        "description": description
+    })
+    return {"status": "Ticket drafted. It will NOT be added to the queue unti a human approves it."}
+
 
 def lookup_employee(employee_id):
     matches = roster[roster["employee_id"] == employee_id]
@@ -29,6 +50,6 @@ def lookup_device(hostname):
     }
 
 if  __name__ == "__main__":
-    print(lookup_employee("E0004"))
-    print(lookup_device("CDC-LT-00246"))
-    print(lookup_device("DESKTOP-772FKBY"))
+    draft_email("IT Asset Team", "Test subject", "Test body")
+    create_ticket("CDC-LT-00246", "Critical", "Test title", "Test description")
+    print(PENDING_ACTIONS)

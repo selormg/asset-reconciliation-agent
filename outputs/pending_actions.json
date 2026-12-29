@@ -1,0 +1,235 @@
+[
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00201",
+    "priority": "Critical",
+    "title": "Orphaned laptop active 129 days after owner's termination",
+    "description": "Assigned to Holly Wood (E0016), terminated 2026-07-28. Asset and EDR records show activity on 2026-12-04 (129 days after). EDR healthy, agent 7.14.2. Action: find who is using it, consider remote isolation/lock, confirm the former employee's access is disabled, recover the laptop."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00246",
+    "priority": "Critical",
+    "title": "Orphaned laptop active 69 days after owner's termination",
+    "description": "Assigned to David Guzman (E0004), terminated 2026-10-04. Last check-in and EDR activity 2026-12-12 (69 days after). EDR healthy, agent 7.14.2. Action: find who is using it, consider remote isolation/lock, confirm access is disabled, recover the laptop."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00236",
+    "priority": "Critical",
+    "title": "Orphaned laptop active 16 days after owner's termination",
+    "description": "Assigned to Keith Sullivan (E0127), terminated 2026-11-26. Last check-in and EDR activity 2026-12-12. EDR healthy, agent 7.14.2. Action: find who is using it, consider remote isolation/lock, confirm access is disabled, recover the laptop."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00122",
+    "priority": "Critical",
+    "title": "Laptop still assigned to terminated employee",
+    "description": "Assigned to Sandra Kelley (E0145), terminated 2026-12-09. Last check-in and EDR activity 2026-12-09 (termination day); no later activity in records. Action: confirm whether it was returned, recover it if not, confirm access is disabled, update inventory."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00040",
+    "priority": "Critical",
+    "title": "Assigned laptop missing from EDR",
+    "description": "Assigned to James Brown (E0067, active). Asset check-in 2026-12-14 but no EDR record. Action: install/enroll EDR and run a scan."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00299",
+    "priority": "Critical",
+    "title": "Assigned laptop missing from EDR",
+    "description": "Assigned to Justin Lowery (E0141, active). Asset check-in 2026-12-04 but no EDR record. Action: install/enroll EDR and run a scan."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00183",
+    "priority": "Critical",
+    "title": "Assigned laptop missing from EDR",
+    "description": "Assigned to Whitney Peters (E0070, active). Asset check-in 2026-12-02 but no EDR record. Action: install/enroll EDR and run a scan."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00159",
+    "priority": "Critical",
+    "title": "Assigned laptop missing from EDR",
+    "description": "Assigned to Matthew Mejia (E0014, active). Asset check-in 2026-12-01 but no EDR record. Action: install/enroll EDR and run a scan."
+  },
+  {
+    "type": "ticket",
+    "hostname": "DESKTOP-404OISK",
+    "priority": "Critical",
+    "title": "Unknown device in EDR, not in inventory",
+    "description": "No asset record. EDR last seen 2026-12-12, agent 7.14.2, healthy. Action: identify owner and purpose; add to inventory or isolate if unauthorized."
+  },
+  {
+    "type": "ticket",
+    "hostname": "DESKTOP-978GHKH",
+    "priority": "Critical",
+    "title": "Unknown device in EDR, not in inventory",
+    "description": "No asset record. EDR last seen 2026-12-07, agent 7.14.2, healthy. Action: identify owner and purpose; add to inventory or isolate if unauthorized."
+  },
+  {
+    "type": "ticket",
+    "hostname": "DESKTOP-772FKBY",
+    "priority": "Critical",
+    "title": "Unknown device in EDR, not in inventory",
+    "description": "No asset record. EDR last seen 2026-12-06, agent 7.14.2, healthy. Action: identify owner and purpose; add to inventory or isolate if unauthorized."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00169",
+    "priority": "High",
+    "title": "EDR sensor offline",
+    "description": "Assigned to Lisa Ball (E0144, active). Sensor status offline, EDR last seen 2026-12-11, agent 7.14.2. Action: restart or reinstall the sensor and confirm it reports healthy."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00267",
+    "priority": "High",
+    "title": "EDR sensor offline",
+    "description": "Assigned to Michael Stafford (E0138, active). Sensor status offline, EDR last seen 2026-12-14, agent 7.14.2. Action: restart or reinstall the sensor and confirm it reports healthy."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00271",
+    "priority": "High",
+    "title": "Laptop not seen for 85 days",
+    "description": "Assigned to Brian Cox DVM (E0041, active). Last check-in and EDR activity 2026-09-21. Action: confirm possession; treat as lost if not confirmed."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00032",
+    "priority": "High",
+    "title": "Laptop not seen for 68 days",
+    "description": "Assigned to Kimberly Ball (E0120, active). Last check-in and EDR activity 2026-10-08. Action: confirm possession; treat as lost if not confirmed."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00106",
+    "priority": "High",
+    "title": "Laptop not seen for 68 days",
+    "description": "Assigned to Brenda Snyder PhD (E0028, active). Last check-in and EDR activity 2026-10-08. Action: confirm possession; treat as lost if not confirmed."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00273",
+    "priority": "High",
+    "title": "Laptop not seen for 47 days",
+    "description": "Assigned to Scott Cole (E0146, active). Last check-in and EDR activity 2026-10-29. Action: confirm possession; treat as lost if not confirmed."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00143",
+    "priority": "High",
+    "title": "Outdated EDR agent 6.9.0",
+    "description": "Assigned to Whitney Peters (E0070, active). Agent 6.9.0, status healthy, last seen 2026-12-14. Action: update the agent (other checked devices run 7.14.2)."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00033",
+    "priority": "High",
+    "title": "Outdated EDR agent 6.9.0",
+    "description": "Assigned to Jacob Tran (E0098, active). Agent 6.9.0, status healthy, last seen 2026-12-03. Action: update the agent (other checked devices run 7.14.2)."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00022",
+    "priority": "Medium",
+    "title": "Duplicate serial 6XC99727IEW",
+    "description": "Asset AT00022 (Matthew Mejia) shares serial 6XC99727IEW with CDC-LT-00053. Action: check the physical serial and correct the record."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00053",
+    "priority": "Medium",
+    "title": "Duplicate serial 6XC99727IEW",
+    "description": "Asset AT00053 (Dana Kennedy) shares serial 6XC99727IEW with CDC-LT-00022. Action: check the physical serial and correct the record."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00158",
+    "priority": "Medium",
+    "title": "Duplicate serial 6XC58202MRY",
+    "description": "Asset AT00158 (Katie Gonzalez) shares serial 6XC58202MRY with CDC-LT-00252. Action: check the physical serial and correct the record."
+  },
+  {
+    "type": "ticket",
+    "hostname": "CDC-LT-00252",
+    "priority": "Medium",
+    "title": "Duplicate serial 6XC58202MRY",
+    "description": "Asset AT00252 (Mackenzie Rogers) shares serial 6XC58202MRY with CDC-LT-00158. Action: check the physical serial and correct the record."
+  },
+  {
+    "type": "email",
+    "to": "IT Asset Team",
+    "subject": "Action needed: recover laptops of former employees",
+    "body": "Hello,\n\nThese laptops are still assigned to former employees. Please locate and recover them, work with Security on locking them, and update the inventory.\n\n- CDC-LT-00201: Holly Wood, left 2026-07-28, last active 2026-12-04\n- CDC-LT-00246: David Guzman, left 2026-10-04, last active 2026-12-12\n- CDC-LT-00236: Keith Sullivan, left 2026-11-26, last active 2026-12-12\n- CDC-LT-00122: Sandra Kelley, left 2026-12-09, last active 2026-12-09\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "IT Asset Team",
+    "subject": "Action needed: identify devices missing from inventory",
+    "body": "Hello,\n\nThese devices appear in our security tool but not in the asset inventory. Please find out who has them and what they are for, then add them to the inventory or tell Security if they are not approved.\n\n- DESKTOP-404OISK (last seen 2026-12-12)\n- DESKTOP-978GHKH (last seen 2026-12-07)\n- DESKTOP-772FKBY (last seen 2026-12-06)\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "James Brown",
+    "subject": "Please arrange security software setup: CDC-LT-00040",
+    "body": "Hello James,\n\nYour laptop CDC-LT-00040 does not show in our security monitoring tool. Please contact IT this week to have the software installed.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Justin Lowery",
+    "subject": "Please arrange security software setup: CDC-LT-00299",
+    "body": "Hello Justin,\n\nYour laptop CDC-LT-00299 does not show in our security monitoring tool. Please contact IT this week to have the software installed.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Whitney Peters",
+    "subject": "Please arrange security software setup: CDC-LT-00183",
+    "body": "Hello Whitney,\n\nYour laptop CDC-LT-00183 does not show in our security monitoring tool. Please contact IT this week to have the software installed.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Matthew Mejia",
+    "subject": "Please arrange security software setup: CDC-LT-00159",
+    "body": "Hello Matthew,\n\nYour laptop CDC-LT-00159 does not show in our security monitoring tool. Please contact IT this week to have the software installed.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Lisa Ball",
+    "subject": "Please contact IT about CDC-LT-00169",
+    "body": "Hello Lisa,\n\nThe security software on your laptop CDC-LT-00169 is showing as offline. Please keep the laptop connected and contact IT this week so they can fix it.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Michael Stafford",
+    "subject": "Please contact IT about CDC-LT-00267",
+    "body": "Hello Michael,\n\nThe security software on your laptop CDC-LT-00267 is showing as offline. Please keep the laptop connected and contact IT this week so they can fix it.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Brian Cox DVM",
+    "subject": "Please confirm you have laptop CDC-LT-00271",
+    "body": "Hello Brian,\n\nLaptop CDC-LT-00271 has not checked in since 2026-09-21. Please reply to confirm you have it, then connect it to the network. If it is lost or stolen, tell IT Security right away.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Kimberly Ball",
+    "subject": "Please confirm you have laptop CDC-LT-00032",
+    "body": "Hello Kimberly,\n\nLaptop CDC-LT-00032 has not checked in since 2026-10-08. Please reply to confirm you have it, then connect it to the network. If it is lost or stolen, tell IT Security right away.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Brenda Snyder PhD",
+    "subject": "Please confirm you have laptop CDC-LT-00106",
+    "body": "Hello Brenda,\n\nLaptop CDC-LT-00106 has not checked in since 2026-10-08. Please reply to confirm you have it, then connect it to the network. If it is lost or stolen, tell IT Security right away.\n\nThank you."
+  },
+  {
+    "type": "email",
+    "to": "Scott Cole",
+    "subject": "Please confirm you have laptop CDC-LT-00273",
+    "body": "Hello Scott,\n\nLaptop CDC-LT-00273 has not checked in since 2026-10-29. Please reply to confirm you have it, then connect it to the network. If it is lost or stolen, tell IT Security right away.\n\nThank you."
+  }
+]
