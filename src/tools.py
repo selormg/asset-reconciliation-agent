@@ -51,5 +51,5 @@ def lookup_device(hostname):
 
 if  __name__ == "__main__":
     draft_email("IT Asset Team", "Test subject", "Test body")
-    create_ticket("CDC-LT-00246", "Critical", "Test title", "Test description")
+    create_ticket("ACME-LT-00246", "Critical", "Test title", "Test description")
     print(PENDING_ACTIONS)

@@ -41,7 +41,7 @@ TOOLS = [
             "properties": {
                 "hostname": {
                     "type": "string",
-                    "description": "The hostname, e.g. CDC-LT-00246",
+                    "description": "The hostname, e.g. ACME-LT-00246",
                 }
             },
             "required": ["hostname"],
@@ -83,7 +83,7 @@ TOOLS = [
             "properties": {
                 "hostname": {
                     "type": "string",
-                    "description": "The hostname of the device this ticket is about, e.g. CDC-LT-00246 or DESKTOP-772FKBY",
+                    "description": "The hostname of the device this ticket is about, e.g. ACME-LT-00246 or DESKTOP-772FKBY",
                 },
                 "priority": {
                     "type": "string",

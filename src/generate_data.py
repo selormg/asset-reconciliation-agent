@@ -59,7 +59,7 @@ def generate_assets(roster):
 
     for i in range(NUM_ASSETS):
         asset_tag = f"AT{i + 1:05d}"
-        hostname = f"CDC-LT-{i + 1:05d}"
+        hostname = f"ACME-LT-{i + 1:05d}"
         serial_number = fake.bothify("6XC#####???").upper()
 
         if random.random() < ASSIGNED_RATE:
